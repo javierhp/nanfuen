@@ -6,10 +6,13 @@ import ToolDetails from './toolDetails';
 import styles from './productCard.module.css';
 import Image from 'next/image';
 import { useLanguage } from '../i18n/LanguageContext';
+import { useExchangeRate } from '../exchangeRate/ExchangeRateContext';
 import { isDiscountActive, getDiscountPercentage, getDiscountedPrice } from '../../utils/discount';
+import { convertUsdToArs, formatArsPrice } from '../../utils/exchangeRate';
 
 const ProductCard = ({ product }) => {
   const { locale } = useLanguage();
+  const { blueRate } = useExchangeRate();
   const sold = product?.available === 'NO';
   const soldText = locale === 'en' ? 'SOLD OUT' : 'VENDIDO';
 
@@ -17,6 +20,9 @@ const ProductCard = ({ product }) => {
   const discountPercentage = hasDiscount ? getDiscountPercentage(product) : 0;
   const discountedPrice = hasDiscount ? getDiscountedPrice(product) : null;
   const discountBadgeText = `${discountPercentage}% OFF`;
+  const activeUsdPrice = hasDiscount && discountedPrice !== null ? discountedPrice : product?.priceUSD;
+  const arsPrice = blueRate ? convertUsdToArs(activeUsdPrice, blueRate) : null;
+  const formattedArsPrice = arsPrice !== null ? formatArsPrice(arsPrice, locale) : null;
   
   return (
     <div className={`${styles.card} ${sold ? styles.soldCard : ''}`} role="article">
@@ -62,6 +68,9 @@ const ProductCard = ({ product }) => {
                     style: 'currency',
                     currency: 'USD',
                   })}
+                  {formattedArsPrice && (
+                    <span className={styles.arsPrice}> ({formattedArsPrice})</span>
+                  )}
                 </p>
                 <p className={styles.originalPrice}>
                   {Number(product.priceUSD).toLocaleString(locale === 'en' ? 'en-US' : 'es-AR', {
@@ -76,6 +85,9 @@ const ProductCard = ({ product }) => {
                   style: 'currency',
                   currency: 'USD',
                 })}
+                {formattedArsPrice && (
+                  <span className={styles.arsPrice}> ({formattedArsPrice})</span>
+                )}
               </p>
             )}
           </div>

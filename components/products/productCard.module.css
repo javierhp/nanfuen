@@ -168,9 +168,16 @@
   margin: 0;
 }
 
+.arsPrice {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
 .soldCard .price,
 .soldCard .discountedPrice,
-.soldCard .originalPrice {
+.soldCard .originalPrice,
+.soldCard .arsPrice {
   color: var(--color-text-muted);
   text-decoration: line-through;
 }

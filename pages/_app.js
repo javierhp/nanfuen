@@ -3,6 +3,7 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import { useEffect } from 'react';
 import PropTypes from 'prop-types';
 import { LanguageProvider } from '../components/i18n/LanguageContext';
+import { ExchangeRateProvider } from '../components/exchangeRate/ExchangeRateContext';
 
 export default function App({ Component, pageProps }) {
   useEffect(() => {
@@ -11,7 +12,9 @@ export default function App({ Component, pageProps }) {
 
   return (
     <LanguageProvider>
-      <Component {...pageProps} />
+      <ExchangeRateProvider>
+        <Component {...pageProps} />
+      </ExchangeRateProvider>
     </LanguageProvider>
   );
 }
