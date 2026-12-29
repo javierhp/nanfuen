@@ -363,7 +363,7 @@
         "priceARS": "",
         "img": "",
         "priceUSD": "650",
-        "available": "YES",
+        "available": "NO",
         "name": "Espinillo 2",
         "code": "ES002",
         "discountPercentage": 20,
@@ -462,5 +462,27 @@
         "tree_width": "30",
         "tree_height": "50",
         "nebari": "17"
+    },
+    {
+        "type": "tree",
+        "code": "FP001",
+        "name": "Ficus Panda 001",
+        "available": "YES",
+        "priceUSD": 280,
+        "tree": "Ficus panda",
+        "tree_width": "38",
+        "tree_height": "40",
+        "nebari": "10"
+    },
+    {
+        "type": "tree",
+        "code": "JF001",
+        "name": "Junipero pfitzeriana",
+        "available": "YES",
+        "priceUSD": 300,
+        "tree": "Junipero pfitzeriana",
+        "tree_width": "30",
+        "tree_height": "21",
+        "nebari": "8.5"
     }
 ]
